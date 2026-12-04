@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" class="vz-root" role="img" aria-label="两种归档策略的空间与恢复时间对比">
+
+<style>
+  .vz { font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans CJK SC", sans-serif; }
+  .vz .title { font-size: 20px; font-weight: 700; fill: var(--ink); }
+  .vz .panel-title { font-size: 14px; font-weight: 700; fill: var(--ink); }
+  .vz .axis-label { font-size: 10.5px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .vz .x-label { font-size: 11.5px; fill: var(--ink-2); }
+  .vz .val-label { font-size: 10px; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .vz .legend-text { font-size: 12px; fill: var(--ink-2); }
+  .vz .note { font-size: 10.5px; fill: var(--muted); }
+  .vz .grid { stroke: var(--grid); stroke-width: 1; }
+  .vz .axis { stroke: var(--axis); stroke-width: 1.2; }
+  .vz .bar-ca { fill: var(--ca); }
+  .vz .bar-sh { fill: var(--sh); }
+  .vz .bar:hover { filter: brightness(1.08); }
+  .vz-root { --surface:#fcfcfb; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+             --grid:#e1e0d9; --axis:#c3c2b7; --ca:#2a78d6; --sh:#eb6834; }
+  @media (prefers-color-scheme: dark) {
+    .vz-root { --surface:#1a1a19; --ink:#f0efec; --ink-2:#c3c2b7; --muted:#898781;
+               --grid:#2c2c2a; --axis:#383835; --ca:#3987e5; --sh:#d95926; }
+  }
+</style>
+
+<rect x="0" y="0" width="1200" height="900" fill="var(--surface)"/>
+<text class="title" x="40" y="38">分段 WAL 原型：连续归档 vs 封段再交接</text>
+<rect x="760" y="22" width="14" height="14" rx="3" class="bar-ca"/>
+<text class="legend-text" x="782" y="34">连续归档（单一流）</text>
+<rect x="930" y="22" width="14" height="14" rx="3" class="bar-sh"/>
+<text class="legend-text" x="952" y="34">封段再交接（整段文件）</text>
+<text class="panel-title" x="40" y="82">① 基线场景 · 管道空间（采样字节）</text>
+<line class="grid" x1="102.0" y1="320.0" x2="562.0" y2="320.0"/>
+<text class="axis-label" x="94" y="323.5" text-anchor="end">0</text>
+<line class="grid" x1="102.0" y1="265.0" x2="562.0" y2="265.0"/>
+<text class="axis-label" x="94" y="268.5" text-anchor="end">80</text>
+<line class="grid" x1="102.0" y1="210.0" x2="562.0" y2="210.0"/>
+<text class="axis-label" x="94" y="213.5" text-anchor="end">160</text>
+<line class="grid" x1="102.0" y1="155.0" x2="562.0" y2="155.0"/>
+<text class="axis-label" x="94" y="158.5" text-anchor="end">241</text>
+<line class="grid" x1="102.0" y1="100.0" x2="562.0" y2="100.0"/>
+<text class="axis-label" x="94" y="103.5" text-anchor="end">321</text>
+<line class="axis" x1="102.0" y1="320.0" x2="562.0" y2="320.0"/>
+<text class="axis-label" x="102.0" y="360" text-anchor="start">KiB</text>
+<rect class="bar bar-ca" x="128.1" y="157.9" width="49.1" height="162.1" rx="2.5"><title>连续归档 · 期末管道: 236.4 KiB</title></rect>
+<text class="val-label" x="152.6" y="152.9" text-anchor="middle">236</text>
+<rect class="bar bar-sh" x="180.2" y="155.9" width="49.1" height="164.1" rx="2.5"><title>封段再交接 · 期末管道: 239.2 KiB</title></rect>
+<text class="val-label" x="204.7" y="150.9" text-anchor="middle">239</text>
+<text class="x-label" x="178.7" y="340" text-anchor="middle">期末管道</text>
+<rect class="bar bar-ca" x="281.4" y="140.7" width="49.1" height="179.3" rx="2.5"><title>连续归档 · 峰值管道: 261.4 KiB</title></rect>
+<text class="val-label" x="305.9" y="135.7" text-anchor="middle">261</text>
+<rect class="bar bar-sh" x="333.5" y="139.7" width="49.1" height="180.3" rx="2.5"><title>封段再交接 · 峰值管道: 262.9 KiB</title></rect>
+<text class="val-label" x="358.1" y="134.7" text-anchor="middle">263</text>
+<text class="x-label" x="332.0" y="340" text-anchor="middle">峰值管道</text>
+<rect class="bar bar-ca" x="434.7" y="303.5" width="49.1" height="16.5" rx="2.5"><title>连续归档 · 双驻留峰值: 24.1 KiB</title></rect>
+<text class="val-label" x="459.3" y="298.5" text-anchor="middle">24</text>
+<rect class="bar bar-sh" x="486.8" y="303.5" width="49.1" height="16.5" rx="2.5"><title>封段再交接 · 双驻留峰值: 24.1 KiB</title></rect>
+<text class="val-label" x="511.4" y="298.5" text-anchor="middle">24</text>
+<text class="x-label" x="485.3" y="340" text-anchor="middle">双驻留峰值</text>
+<text class="panel-title" x="620" y="82">② 全链重放恢复耗时 · 中位数（毫秒，n=7/5）</text>
+<line class="grid" x1="682.0" y1="320.0" x2="1142.0" y2="320.0"/>
+<text class="axis-label" x="674" y="323.5" text-anchor="end">0</text>
+<line class="grid" x1="682.0" y1="265.0" x2="1142.0" y2="265.0"/>
+<text class="axis-label" x="674" y="268.5" text-anchor="end">257</text>
+<line class="grid" x1="682.0" y1="210.0" x2="1142.0" y2="210.0"/>
+<text class="axis-label" x="674" y="213.5" text-anchor="end">513</text>
+<line class="grid" x1="682.0" y1="155.0" x2="1142.0" y2="155.0"/>
+<text class="axis-label" x="674" y="158.5" text-anchor="end">770</text>
+<line class="grid" x1="682.0" y1="100.0" x2="1142.0" y2="100.0"/>
+<text class="axis-label" x="674" y="103.5" text-anchor="end">1026</text>
+<line class="axis" x1="682.0" y1="320.0" x2="1142.0" y2="320.0"/>
+<text class="axis-label" x="682.0" y="360" text-anchor="start">ms</text>
+<rect class="bar bar-ca" x="697.6" y="314.6" width="28.9" height="5.4" rx="2.5"><title>连续归档 · 基线: 25.191 ms (min 23.716)</title></rect>
+<text class="val-label" x="712.1" y="309.6" text-anchor="middle">25</text>
+<rect class="bar bar-sh" x="729.5" y="163.7" width="28.9" height="156.3" rx="2.5"><title>封段再交接 · 基线: 729.143 ms (min 707.575)</title></rect>
+<text class="val-label" x="743.9" y="158.7" text-anchor="middle">729</text>
+<text class="x-label" x="728.0" y="340" text-anchor="middle">基线</text>
+<rect class="bar bar-ca" x="789.6" y="314.4" width="28.9" height="5.6" rx="2.5"><title>连续归档 · 归档暂停: 26.326 ms (min 24.699)</title></rect>
+<text class="val-label" x="804.1" y="309.4" text-anchor="middle">26</text>
+<rect class="bar bar-sh" x="821.5" y="139.7" width="28.9" height="180.3" rx="2.5"><title>封段再交接 · 归档暂停: 841.107 ms (min 759.802)</title></rect>
+<text class="val-label" x="835.9" y="134.7" text-anchor="middle">841</text>
+<text class="x-label" x="820.0" y="340" text-anchor="middle">归档暂停</text>
+<rect class="bar bar-ca" x="881.6" y="313.7" width="28.9" height="6.3" rx="2.5"><title>连续归档 · 控制中断: 29.502 ms (min 27.554)</title></rect>
+<text class="val-label" x="896.1" y="308.7" text-anchor="middle">30</text>
+<rect class="bar bar-sh" x="913.5" y="162.0" width="28.9" height="158.0" rx="2.5"><title>封段再交接 · 控制中断: 736.935 ms (min 703.109)</title></rect>
+<text class="val-label" x="927.9" y="157.0" text-anchor="middle">737</text>
+<text class="x-label" x="912.0" y="340" text-anchor="middle">控制中断</text>
+<rect class="bar bar-ca" x="973.6" y="315.3" width="28.9" height="4.7" rx="2.5"><title>连续归档 · 迟到租约*: 21.94 ms (min 19.49)</title></rect>
+<text class="val-label" x="988.1" y="310.3" text-anchor="middle">22</text>
+<rect class="bar bar-sh" x="1005.5" y="264.9" width="28.9" height="55.1" rx="2.5"><title>封段再交接 · 迟到租约*: 257.0 ms (min 244.441)</title></rect>
+<text class="val-label" x="1019.9" y="259.9" text-anchor="middle">257</text>
+<text class="x-label" x="1004.0" y="340" text-anchor="middle">迟到租约*</text>
+<rect class="bar bar-ca" x="1065.6" y="314.7" width="28.9" height="5.3" rx="2.5"><title>连续归档 · 备份闭合: 24.778 ms (min 21.561)</title></rect>
+<text class="val-label" x="1080.1" y="309.7" text-anchor="middle">25</text>
+<rect class="bar bar-sh" x="1097.5" y="201.3" width="28.9" height="118.7" rx="2.5"><title>封段再交接 · 备份闭合: 553.872 ms (min 506.284)</title></rect>
+<text class="val-label" x="1111.9" y="196.3" text-anchor="middle">554</text>
+<text class="x-label" x="1096.0" y="340" text-anchor="middle">备份闭合</text>
+<text class="panel-title" x="40" y="426">③ 空间-时间积分（MiB·tick，每个采样时刻的管道字节累计；组内比较两种策略）</text>
+<line class="grid" x1="102.0" y1="744.0" x2="1142.0" y2="744.0"/>
+<text class="axis-label" x="94" y="747.5" text-anchor="end">0.0</text>
+<line class="grid" x1="102.0" y1="669.0" x2="1142.0" y2="669.0"/>
+<text class="axis-label" x="94" y="672.5" text-anchor="end">1.3</text>
+<line class="grid" x1="102.0" y1="594.0" x2="1142.0" y2="594.0"/>
+<text class="axis-label" x="94" y="597.5" text-anchor="end">2.7</text>
+<line class="grid" x1="102.0" y1="519.0" x2="1142.0" y2="519.0"/>
+<text class="axis-label" x="94" y="522.5" text-anchor="end">4.0</text>
+<line class="grid" x1="102.0" y1="444.0" x2="1142.0" y2="444.0"/>
+<text class="axis-label" x="94" y="447.5" text-anchor="end">5.3</text>
+<line class="axis" x1="102.0" y1="744.0" x2="1142.0" y2="744.0"/>
+<text class="axis-label" x="102.0" y="784" text-anchor="start">MiB·tick</text>
+<rect class="bar bar-ca" x="137.4" y="501.2" width="67.1" height="242.8" rx="2.5"><title>连续归档 · 基线: 4.32 MiB·tick</title></rect>
+<text class="val-label" x="170.9" y="496.2" text-anchor="middle">4.3</text>
+<rect class="bar bar-sh" x="207.5" y="499.7" width="67.1" height="244.3" rx="2.5"><title>封段再交接 · 基线: 4.35 MiB·tick</title></rect>
+<text class="val-label" x="241.1" y="494.7" text-anchor="middle">4.3</text>
+<text class="x-label" x="206.0" y="764" text-anchor="middle">基线</text>
+<rect class="bar bar-ca" x="345.4" y="503.2" width="67.1" height="240.8" rx="2.5"><title>连续归档 · 归档暂停: 4.29 MiB·tick</title></rect>
+<text class="val-label" x="378.9" y="498.2" text-anchor="middle">4.3</text>
+<rect class="bar bar-sh" x="415.5" y="501.8" width="67.1" height="242.2" rx="2.5"><title>封段再交接 · 归档暂停: 4.31 MiB·tick</title></rect>
+<text class="val-label" x="449.1" y="496.8" text-anchor="middle">4.3</text>
+<text class="x-label" x="414.0" y="764" text-anchor="middle">归档暂停</text>
+<rect class="bar bar-ca" x="553.4" y="499.3" width="67.1" height="244.7" rx="2.5"><title>连续归档 · 控制中断: 4.35 MiB·tick</title></rect>
+<text class="val-label" x="586.9" y="494.3" text-anchor="middle">4.4</text>
+<rect class="bar bar-sh" x="623.5" y="498.1" width="67.1" height="245.9" rx="2.5"><title>封段再交接 · 控制中断: 4.38 MiB·tick</title></rect>
+<text class="val-label" x="657.1" y="493.1" text-anchor="middle">4.4</text>
+<text class="x-label" x="622.0" y="764" text-anchor="middle">控制中断</text>
+<rect class="bar bar-ca" x="761.4" y="711.5" width="67.1" height="32.5" rx="2.5"><title>连续归档 · 迟到租约: 0.58 MiB·tick</title></rect>
+<text class="val-label" x="794.9" y="706.5" text-anchor="middle">0.6</text>
+<rect class="bar bar-sh" x="831.5" y="711.3" width="67.1" height="32.7" rx="2.5"><title>封段再交接 · 迟到租约: 0.58 MiB·tick</title></rect>
+<text class="val-label" x="865.1" y="706.3" text-anchor="middle">0.6</text>
+<text class="x-label" x="830.0" y="764" text-anchor="middle">迟到租约</text>
+<rect class="bar bar-ca" x="969.4" y="615.0" width="67.1" height="129.0" rx="2.5"><title>连续归档 · 备份闭合: 2.30 MiB·tick</title></rect>
+<text class="val-label" x="1002.9" y="610.0" text-anchor="middle">2.3</text>
+<rect class="bar bar-sh" x="1039.5" y="614.5" width="67.1" height="129.5" rx="2.5"><title>封段再交接 · 备份闭合: 2.31 MiB·tick</title></rect>
+<text class="val-label" x="1073.1" y="609.5" text-anchor="middle">2.3</text>
+<text class="x-label" x="1038.0" y="764" text-anchor="middle">备份闭合</text>
+<text class="note" x="40" y="878">* 迟到租约场景使用独立的小规模负载（72 事务 / 段阈值 768B）；其余场景为 demo 规模。 数值为真实文件系统字节与真实重放墙钟；悬停柱体可见精确值。</text>
+</svg>

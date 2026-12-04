@@ -32,3 +32,9 @@ test-results/
 *.sqlite3-shm
 *.sqlite3-journal
 !*.traineddata.gz
+
+# segwal generated run roots (reports/results/chart are kept)
+experiments/runs/
+experiments-smoke/
+__pycache__/
+*.pyc
